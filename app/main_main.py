@@ -36,12 +36,15 @@ def origin_ok(req: Request) -> bool:
     return req.headers.get(settings.cf_secret_header) == settings.cf_secret_value
 
 def adx_snippet() -> str:
+    _net = (settings.adx_network or "").strip("/")
+    _unit = (settings.adx_unit_video or "").strip("/")
+    _slot = f"/{_net}/{_unit}" if _net and _unit else ""
     return f"""
 <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
 <script>
 window.googletag=window.googletag||{{cmd:[]}};
 googletag.cmd.push(function(){{
-  googletag.defineSlot('{settings.adx_network}/{settings.adx_unit_video}',[1,1],'addiv').addService(googletag.pubads());
+  googletag.defineSlot('{_slot}',[1,1],'addiv').addService(googletag.pubads());
   googletag.pubads().enableSingleRequest(); googletag.enableServices();
   googletag.cmd.push(function(){{ googletag.display('addiv'); }});
 }});
@@ -115,7 +118,8 @@ async def blog_or_video(req: Request, slug: str, t: str | None = None):
     if is_valid and not getattr(settings, "local_preview", False):
         from app.session import verify_sid as _vsid
         _sid = _vsid(req.cookies.get("sid", ""), ip) if req.cookies.get("sid") else None
-        if (not _sid) or (_sid.get("route") != "video") or (int(_sid.get("score", 0)) >= 3):
+        # sid gate domain par hoti hai; main par valid token hi proof hai
+        if _sid and int(_sid.get("score", 0)) >= 3:
             return templates.TemplateResponse("video_preview.html", {
                 "request": req, "title": vid.title, "slug": slug,
                 "description": getattr(vid, "description", "") or "",
@@ -125,7 +129,7 @@ async def blog_or_video(req: Request, slug: str, t: str | None = None):
             })
 
     if is_valid:
-        if not await allow(f"imp:{ip}", 20, 3600):
+        if not await allow(f"imp:{ip}", 200, 3600):
             if art: return await render_blog(req, art)
             return HTMLResponse("<h1>My Blog</h1>")
         await bump_impression()
