@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>{{ title }}</title>
+  <style>
+    body{margin:0;background:#0b0b0b;color:#f2f2f2;font-family:-apple-system,Segoe UI,Roboto,sans-serif}
+    .topbar{display:flex;align-items:center;padding:10px 14px;border-bottom:1px solid #242424}
+    .logo b{background:#ff9000;color:#111;padding:1px 6px;border-radius:4px;font-weight:800}
+    .logo span{color:#ff9000;font-size:14px}
+    .stage{position:relative;width:100%;aspect-ratio:16/9;background:#111;
+      display:flex;align-items:center;justify-content:center;color:#555;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+    .info{padding:14px}
+    .v-title{font-size:18px;font-weight:700;margin:0 0 10px}
+    .v-desc{color:#9a9a9a;font-size:13px;margin:0 0 10px}
+    .v-meta{display:flex;gap:10px;color:#9a9a9a;font-size:12px}
+    .v-sub{color:#9a9a9a;font-size:12px;margin-top:8px}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="logo"><b>Stream</b><span>TV</span></div></header>
+<div class="stage">Video preview</div>
+<section class="info">
+  <h1 class="v-title">{{ title }}</h1>
+  <p class="v-desc">{{ description }}</p>
+  <div class="v-meta"><span>{{ uploader }}</span><span>{{ views_txt }}</span><span>{{ duration_s }}s</span></div>
+</section>
+</body>
+</html>

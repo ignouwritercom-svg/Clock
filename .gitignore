@@ -1,0 +1,12 @@
+﻿.env
+.env.*
+backup*
+app/media_local/
+__pycache__/
+*.pyc
+*.sql
+*.bak
+
+*.backup-*
+backup-*
+backup*/
