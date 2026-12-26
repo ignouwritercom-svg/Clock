@@ -225,40 +225,53 @@ async def health(): return {"ok": True}
 
 
 
-
 @app.post("/api/cta")
 async def cta(req: Request):
     if not origin_ok(req): raise HTTPException(404)
     ip = client_ip(req)
+
+    # 1) JSON safely parse
     try:
-        data = await req.json() if req.headers.get("content-type","").startswith("application/json") else {}
-    # cta_fb_only — token सिर्फ FB source (UA/referer/fbclid) पर
+        data = await req.json() if req.headers.get("content-type", "").startswith("application/json") else {}
+    except Exception:
+        raise HTTPException(400, "Invalid JSON")
+    if not isinstance(data, dict):
+        raise HTTPException(400, "Invalid JSON")
+
+    # 2) FB source required (UA/referer/fbclid)
+    from app.gate import is_fb_source
     _ua = req.headers.get("user-agent", "")
     _ref = req.headers.get("referer", "")
     _fbc = req.cookies.get("fbc") or req.query_params.get("fbclid") or data.get("fbclid") or ""
     if not is_fb_source(_ua, _ref, _fbc):
         raise HTTPException(403, "fb source required")
-    except Exception:
-        raise HTTPException(400, "Invalid JSON")
-    if not isinstance(data, dict):
-        raise HTTPException(400, "Invalid JSON")
-    from app.gate import is_fb_source
-from app.merged import verify_turnstile
+
+    # 3) Turnstile verify
+    from app.merged import verify_turnstile
     if not await verify_turnstile(data.get("cf_turnstile_response", ""), ip):
         raise HTTPException(403, "turnstile failed")
+
+    # 4) rate limit
     from app.redis_client import allow as _allow
     if not await _allow(f"cta:{ip}", 10, 60):
         raise HTTPException(429, "rate limited")
-    # CTA सफल — video slug के लिए redirect token mint करो (वही जो gate /r/ बनाता है)
+
+    # 5) slug (client ने दिया हो तो वही, वरना random)
     from app.redirect import make_redirect_token
     slug = data.get("slug") or req.query_params.get("slug") or ""
     if not slug:
         async with Session() as _db:
             slug = await pick_random_slug(_db) or ""
+
     redirect_url = ""
     if slug:
-        tok = make_redirect_token(slug, ip, req.headers.get("user-agent", ""))
+        tok = make_redirect_token(slug, ip, _ua)
         redirect_url = f"/blog/{slug}?t={tok}&src=cta"
+
+    return {"ok": True,
+            "slot": getattr(req.state, "slot", "tpl-a"),
+            "geo": getattr(req.state, "geo", "US"),
+            "redirect_url": redirect_url}
     return {"ok": True, "slot": req.state.slot, "geo": req.state.geo, "redirect_url": redirect_url}
 
 from fastapi.responses import FileResponse as _FileResponse, RedirectResponse
