@@ -46,17 +46,13 @@
     article.body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
     article.body blockquote{margin:0 0 18px;padding:8px 16px;border-left:3px solid var(--accent);
       background:var(--card);color:var(--muted)}
-    .cta-card{margin:36px 0;padding:24px;border:1px solid var(--line);
       border-radius:16px;background:linear-gradient(180deg,#fafbfc,#f1f5f9);
       text-align:center}
-    .cta-card h3{margin:0 0 8px;font-size:20px}
-    .cta-card p{margin:0 0 16px;color:var(--muted);font-size:15px}
     .cta-btn{display:inline-flex;align-items:center;justify-content:center;
       padding:12px 26px;border:0;border-radius:999px;background:var(--accent);
       color:#fff;font-size:15px;font-weight:700;cursor:pointer;
       transition:transform .08s ease, background .15s ease}
     .cta-btn:hover{background:#1d4ed8;transform:translateY(-1px)}
-    .cf-turnstile{margin:14px auto 0;display:flex;justify-content:center}
     footer.site{border-top:1px solid var(--line);margin-top:60px;
       padding:24px 20px;color:var(--muted);font-size:13px;text-align:center}
     footer.site .links{display:flex;gap:14px;justify-content:center;margin-bottom:8px}
@@ -68,7 +64,6 @@
     @media (max-width:600px){
       main{padding:20px 16px 48px}
       nav.site{display:none}
-      .cta-card{padding:18px}
     }
   </style>
 </head>
@@ -114,19 +109,6 @@
          data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
-
-  <script src="{{ asset_gate_js }}"></script>
-  <script>
-  document.getElementById('cta-btn').addEventListener('click', async () => {
-    const tok = document.querySelector('[name="cf-turnstile-response"]')?.value || '';
-    const r = await fetch('/api/cta', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({cf_turnstile_response: tok})
-    });
-    const j = await r.json();
-    if (j.ok && j.redirect_url) location.href = j.redirect_url; else if (j.ok) location.href = '/v/{{ cta_slug }}';
-  });
   </script>
 </main>
 
