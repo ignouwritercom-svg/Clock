@@ -10,3 +10,6 @@ __pycache__/
 *.backup-*
 backup-*
 backup*/
+
+cookies.txt
+video_url.txt
