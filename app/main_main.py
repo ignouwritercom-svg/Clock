@@ -56,6 +56,9 @@ async def first_article(db):
     return (await db.execute(select(Article).order_by(Article.id.desc()).limit(1))).scalar_one_or_none()
 
 async def render_blog(req, art):
+    async with Session() as _db_rel:
+        _rel = (await _db_rel.execute(select(Article).where(Article.slug != art.slug).order_by(Article.id.desc()).limit(4))).scalars().all()
+    related = [{"slug": _r.slug, "title": _r.title} for _r in _rel]
     async with Session() as _db:
         from sqlalchemy import select as _select
         from app.db import Video as _Video
@@ -64,6 +67,7 @@ async def render_blog(req, art):
     return templates.TemplateResponse("blog.html", {
         "request": req, "title": art.title, "body_html": art.body_html,
         "description": art.description or art.title,
+        "related": related,
         "adsense_client": settings.adsense_client,
         "adsense_slot_blog": settings.adsense_slot_blog,
         "slot": getattr(req.state, "slot", "tpl-a"),
@@ -83,9 +87,15 @@ def cf_response(resp: Response):
 async def home(req: Request):
     if not origin_ok(req): raise HTTPException(404)
     async with Session() as db:
-        art = await first_article(db)
-    if not art: return HTMLResponse("<h1>My Blog</h1><p>Welcome.</p>")
-    return await render_blog(req, art)
+        arts = (await db.execute(select(Article).order_by(Article.id.desc()).limit(60))).scalars().all()
+    return templates.TemplateResponse("blog_index.html", {
+        "request": req,
+        "articles": arts,
+        "adsense_client": settings.adsense_client,
+        "adsense_slot_blog": settings.adsense_slot_blog,
+        "slot": getattr(req.state, "slot", "tpl-a"),
+        "geo": getattr(req.state, "geo", "US"),
+    })
 
 
 @app.get("/blog/{slug}")

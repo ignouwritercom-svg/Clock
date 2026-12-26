@@ -3,68 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ title }} — My Blog</title>
+  <title>{{ title }} — MyBlog</title>
   <meta name="description" content="{{ description }}">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ adsense_client }}" crossorigin="anonymous"></script>
   <style>
-    :root{
-      --bg:#ffffff; --fg:#111418; --muted:#5b6470; --line:#e6e8ec;
-      --accent:#2563eb; --accent-2:#0ea5e9; --card:#f7f8fa;
-      --max:760px;
-    }
+    :root{--bg:#fff;--fg:#111418;--muted:#5b6470;--line:#e6e8ec;--accent:#2563eb;--card:#f7f8fa;--max:760px}
     *{box-sizing:border-box}
-    html,body{margin:0;background:var(--bg);color:var(--fg);
-      font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-      line-height:1.7;-webkit-font-smoothing:antialiased}
+    html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
     a{color:var(--accent);text-decoration:none}
     a:hover{text-decoration:underline}
-    header.site{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);
-      backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-    header.site .wrap{max-width:var(--max);margin:0 auto;padding:14px 20px;
-      display:flex;align-items:center;gap:14px}
-    .brand{font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--fg)}
+    header.site{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    header.site .wrap{max-width:var(--max);margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+    .brand{font-weight:800;font-size:18px;color:var(--fg)}
     .brand span{color:var(--accent)}
     nav.site{margin-left:auto;display:flex;gap:16px;font-size:14px}
     nav.site a{color:var(--muted);font-weight:500}
     nav.site a:hover{color:var(--fg)}
     main{max-width:var(--max);margin:0 auto;padding:28px 20px 60px}
-    .meta{display:flex;align-items:center;gap:10px;color:var(--muted);
-      font-size:13px;margin-bottom:10px}
+    .meta{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin-bottom:10px}
     .meta .dot{width:4px;height:4px;border-radius:50%;background:var(--muted)}
-    h1.title{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:0 0 14px;
-      letter-spacing:-.02em;font-weight:800}
+    h1.title{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:0 0 14px;letter-spacing:-.02em;font-weight:800}
     .lead{font-size:17px;color:var(--muted);margin:0 0 24px}
-    .ad-slot{margin:28px 0;padding:14px;background:var(--card);
-      border:1px solid var(--line);border-radius:12px;text-align:center;min-height:90px}
+    .ad-slot{margin:28px 0;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:center;min-height:90px}
     article.body{font-size:17px}
     article.body h2{font-size:24px;margin:32px 0 12px;letter-spacing:-.01em}
     article.body h3{font-size:20px;margin:26px 0 10px}
     article.body p{margin:0 0 18px}
+    article.body ul,article.body ol{margin:0 0 18px;padding-left:22px}
+    article.body li{margin:6px 0}
     article.body img{max-width:100%;height:auto;border-radius:10px}
-    article.body pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;
-      overflow:auto;font-size:14px}
-    article.body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-    article.body blockquote{margin:0 0 18px;padding:8px 16px;border-left:3px solid var(--accent);
-      background:var(--card);color:var(--muted)}
-      border-radius:16px;background:linear-gradient(180deg,#fafbfc,#f1f5f9);
-      text-align:center}
-    .cta-btn{display:inline-flex;align-items:center;justify-content:center;
-      padding:12px 26px;border:0;border-radius:999px;background:var(--accent);
-      color:#fff;font-size:15px;font-weight:700;cursor:pointer;
-      transition:transform .08s ease, background .15s ease}
-    .cta-btn:hover{background:#1d4ed8;transform:translateY(-1px)}
-    footer.site{border-top:1px solid var(--line);margin-top:60px;
-      padding:24px 20px;color:var(--muted);font-size:13px;text-align:center}
+    article.body pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow:auto;font-size:14px}
+    article.body blockquote{margin:0 0 18px;padding:8px 16px;border-left:3px solid var(--accent);background:var(--card);color:var(--muted)}
+    .related{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+    .related h3{margin:0 0 12px;font-size:18px}
+    .related ul{list-style:none;margin:0;padding:0}
+    .related li{padding:8px 0;border-bottom:1px solid var(--line)}
+    .related li:last-child{border-bottom:0}
+    footer.site{border-top:1px solid var(--line);margin-top:40px;padding:24px 20px;color:var(--muted);font-size:13px;text-align:center}
     footer.site .links{display:flex;gap:14px;justify-content:center;margin-bottom:8px}
-    /* slot variants: ?tmp1=N से body पर data-slot आता है */
-    body[data-slot="tpl-b"]{--accent:#7c3aed;--accent-2:#a855f7}
-    body[data-slot="tpl-b"] .cta-btn{background:var(--accent)}
-    body[data-slot="tpl-c"]{--accent:#059669;--accent-2:#10b981}
-    body[data-slot="tpl-d"]{--accent:#ea580c;--accent-2:#f97316}
-    @media (max-width:600px){
-      main{padding:20px 16px 48px}
-      nav.site{display:none}
-    }
+    @media(max-width:600px){nav.site{display:none}main{padding:20px 16px 48px}}
   </style>
 </head>
 <body data-slot="{{ slot }}" data-geo="{{ geo }}">
@@ -82,34 +59,35 @@
 
 <main>
   <div class="meta">
-    <span>Editorial</span>
-    <span class="dot"></span>
-    <span>{{ geo }}</span>
-    <span class="dot"></span>
+    <span>Editorial</span><span class="dot"></span>
+    <span>{{ geo }}</span><span class="dot"></span>
     <span>{{ slot }}</span>
   </div>
-
   <h1 class="title">{{ title }}</h1>
   {% if description %}<p class="lead">{{ description }}</p>{% endif %}
 
   <div class="ad-slot">
-    <ins class="adsbygoogle" style="display:block"
-         data-ad-client="{{ adsense_client }}"
-         data-ad-slot="{{ adsense_slot_blog }}"
-         data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="{{ adsense_client }}" data-ad-slot="{{ adsense_slot_blog }}" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
 
   <article class="body">{{ body_html|safe }}</article>
 
   <div class="ad-slot">
-    <ins class="adsbygoogle" style="display:block"
-         data-ad-client="{{ adsense_client }}"
-         data-ad-slot="{{ adsense_slot_blog }}"
-         data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="{{ adsense_client }}" data-ad-slot="{{ adsense_slot_blog }}" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
-  </script>
+
+  {% if related %}
+  <section class="related">
+    <h3>Related articles</h3>
+    <ul>
+      {% for r in related %}
+      <li><a href="/blog/{{ r.slug }}">{{ r.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 </main>
 
 <footer class="site">
@@ -119,7 +97,7 @@
     <a href="/privacy">Privacy</a>
     <a href="/sitemap.xml">Sitemap</a>
   </div>
-  <div>© 2026 My Blog · All rights reserved</div>
+  <div>© 2026 MyBlog · All rights reserved</div>
 </footer>
 </body>
 </html>

@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyBlog — Guides & How-tos</title>
+  <meta name="description" content="Practical guides, tips and how-tos on tech, home, money and everyday life.">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ adsense_client }}" crossorigin="anonymous"></script>
+  <style>
+    :root{--bg:#fff;--fg:#111418;--muted:#5b6470;--line:#e6e8ec;--accent:#2563eb;--card:#f7f8fa;--max:1020px}
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    header.site{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    header.site .wrap{max-width:var(--max);margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+    .brand{font-weight:800;font-size:18px;color:var(--fg)}
+    .brand span{color:var(--accent)}
+    nav.site{margin-left:auto;display:flex;gap:16px;font-size:14px}
+    nav.site a{color:var(--muted);font-weight:500}
+    nav.site a:hover{color:var(--fg)}
+    .hero{max-width:var(--max);margin:0 auto;padding:40px 20px 10px;text-align:center}
+    .hero h1{font-size:clamp(28px,4vw,40px);margin:0 0 10px;letter-spacing:-.02em}
+    .hero p{color:var(--muted);font-size:17px;margin:0}
+    main{max-width:var(--max);margin:0 auto;padding:24px 20px 60px}
+    .ad-slot{margin:24px 0;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:center;min-height:90px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+    .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .08s ease, box-shadow .15s ease}
+    .card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06);text-decoration:none}
+    .card .thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#dbeafe,#eff6ff);display:flex;align-items:center;justify-content:center;color:#2563eb;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+    .card .body{padding:14px 16px 18px}
+    .card h2{font-size:16.5px;line-height:1.35;margin:0 0 6px;color:var(--fg)}
+    .card p{font-size:13px;color:var(--muted);margin:0}
+    footer.site{border-top:1px solid var(--line);margin-top:40px;padding:24px 20px;color:var(--muted);font-size:13px;text-align:center}
+    footer.site .links{display:flex;gap:14px;justify-content:center;margin-bottom:8px}
+    @media(max-width:600px){nav.site{display:none}}
+  </style>
+</head>
+<body data-slot="{{ slot }}" data-geo="{{ geo }}">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/">My<span>Blog</span></a>
+    <nav class="site">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Practical guides & how-tos</h1>
+  <p>Tips on tech, home, money and everyday life — short, clear, useful.</p>
+</section>
+
+<main>
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="{{ adsense_client }}" data-ad-slot="{{ adsense_slot_blog }}" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+  </div>
+
+  <div class="grid">
+    {% for a in articles %}
+    <a class="card" href="/blog/{{ a.slug }}">
+      <div class="thumb">Read</div>
+      <div class="body">
+        <h2>{{ a.title }}</h2>
+        <p>{{ a.description or a.title }}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</main>
+
+<footer class="site">
+  <div class="links">
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/sitemap.xml">Sitemap</a>
+  </div>
+  <div>© 2026 MyBlog · All rights reserved</div>
+</footer>
+</body>
+</html>
