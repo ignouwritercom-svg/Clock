@@ -13,3 +13,6 @@ backup*/
 
 cookies.txt
 video_url.txt
+
+*.bak-*
+
