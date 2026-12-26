@@ -293,3 +293,25 @@ async def pick_random_slug(db, exclude: str | None = None) -> str | None:
     if not rows:
         return None
     return random.choice(rows)
+
+@app.get("/privacy")
+async def privacy(): return HTMLResponse("<h1>Privacy Policy</h1><p>Cookies and ads.</p>")
+
+@app.get("/about")
+async def about(): return HTMLResponse("<h1>About</h1><p>Tech blog.</p>")
+
+@app.get("/contact")
+async def contact(): return HTMLResponse("<h1>Contact</h1><p>contact@example.com</p>")
+
+@app.get("/robots.txt")
+async def robots():
+    return Response("User-agent: *\nAllow: /\n", media_type="text/plain")
+
+@app.get("/sitemap.xml")
+async def sitemap(req: Request):
+    async with Session() as db:
+        arts = (await db.execute(select(Article))).scalars().all()
+    base = str(req.base_url).rstrip("/")
+    items = "".join(f"<url><loc>{base}/blog/{a.slug}</loc></url>" for a in arts)
+    return Response(f'<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>',
+                    media_type="application/xml")
