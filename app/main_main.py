@@ -240,6 +240,7 @@ async def cta(req: Request):
     _ua = req.headers.get("user-agent", "")
     _ref = req.headers.get("referer", "")
     _fbc = req.cookies.get("fbc") or req.query_params.get("fbclid") or data.get("fbclid") or ""
+    from app.gate import is_fb_source
     if not is_fb_source(_ua, _ref, _fbc):
         raise HTTPException(403, "fb source required")
 
