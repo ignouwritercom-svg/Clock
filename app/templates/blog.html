@@ -115,15 +115,6 @@
     <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
   </div>
 
-  <!-- merged-stack: CTA + Turnstile + signed gate.js -->
-  <div class="cta-card" id="cta-wrap" data-slot="{{ slot }}" data-geo="{{ geo }}" data-cta-slug="{{ cta_slug }}">
-    <h3>Want more like this?</h3>
-    <p>Quick verification, then continue to the video.</p>
-    <button class="cta-btn" id="cta-btn">Continue</button>
-    <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}"></div>
-  </div>
-
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script src="{{ asset_gate_js }}"></script>
   <script>
   document.getElementById('cta-btn').addEventListener('click', async () => {

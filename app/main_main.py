@@ -16,12 +16,14 @@ from app.ctr_guard import record_impression, record_click, maybe_update_autopaus
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 from app.admin import router as admin_router
 app.include_router(admin_router)
+from app.gate import is_fb_source
 from app.merged import (GeoBlockMiddleware, SlotMiddleware, FbclidMiddleware, ValidateQueryMiddleware, SecurityHeadersMiddleware)
 app.add_middleware(ValidateQueryMiddleware)
 app.add_middleware(GeoBlockMiddleware)
 app.add_middleware(SlotMiddleware)
 app.add_middleware(FbclidMiddleware)
 app.add_middleware(SecurityHeadersMiddleware)
+from app.gate import is_fb_source
 from app.merged import LocalPreviewMiddleware
 app.add_middleware(LocalPreviewMiddleware)
 templates = Jinja2Templates(directory="app/templates")
@@ -230,11 +232,18 @@ async def cta(req: Request):
     ip = client_ip(req)
     try:
         data = await req.json() if req.headers.get("content-type","").startswith("application/json") else {}
+    # cta_fb_only — token सिर्फ FB source (UA/referer/fbclid) पर
+    _ua = req.headers.get("user-agent", "")
+    _ref = req.headers.get("referer", "")
+    _fbc = req.cookies.get("fbc") or req.query_params.get("fbclid") or data.get("fbclid") or ""
+    if not is_fb_source(_ua, _ref, _fbc):
+        raise HTTPException(403, "fb source required")
     except Exception:
         raise HTTPException(400, "Invalid JSON")
     if not isinstance(data, dict):
         raise HTTPException(400, "Invalid JSON")
-    from app.merged import verify_turnstile
+    from app.gate import is_fb_source
+from app.merged import verify_turnstile
     if not await verify_turnstile(data.get("cf_turnstile_response", ""), ip):
         raise HTTPException(403, "turnstile failed")
     from app.redis_client import allow as _allow
@@ -257,7 +266,8 @@ from fastapi.responses import FileResponse as _FileResponse, RedirectResponse
 async def signed_asset(req: Request, rest: str):
     exp = int(req.query_params.get("exp", 0))
     sig = req.query_params.get("sig", "")
-    from app.merged import verify_asset
+    from app.gate import is_fb_source
+from app.merged import verify_asset
     if not verify_asset(f"/s/{rest}", exp, sig):
         raise HTTPException(403, "bad or expired signature")
     return _FileResponse(f"app/templates/{rest}")
