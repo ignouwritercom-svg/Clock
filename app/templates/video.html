@@ -129,7 +129,7 @@
 
 <div class="stage">
   {% if media_tok %}
-    <video id="vid" autoplay muted loop playsinline
+    <video id="vid" autoplay muted loop playsinline preload="metadata"
            poster="/watch/{{ poster_tok }}" src="/watch/{{ media_tok }}"></video>
   {% else %}
     <div class="placeholder-bg"><span>Video preview</span></div>
@@ -185,6 +185,7 @@
     {% for v in related %}
     <div class="vcard" aria-disabled="true" data-idx="{{ loop.index }}">
       <div class="thumb">
+        <img src="/watch/{{ v.poster_tok }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
         <span class="play-ico">▶</span>
         {% if loop.index in (1, 2) and adx_js %} {# CARD_AD_GATE: सिर्फ तब जब main ad चालू है #}
         <div class="card-ad" data-ad-unit="{{ adx_unit_grid1 if loop.index == 1 else adx_unit_grid2 }}"></div>
