@@ -115,7 +115,8 @@ async def gate(req: Request):
     if not await allow(f"gate:{ip}", 60, 60): return {"route": "blog"}
     fp = await req.json()
     asn = asn_for(ip)
-    score, _ = bot_score(req.headers, asn, fp, bool(req.cookies.get("visited")))
+    score, _reasons = bot_score(req.headers, asn, fp, bool(req.cookies.get("visited")))
+    import sys; print("DBG_SCORE score=", score, "reasons=", _reasons, "raf=", (fp.get("behavior") or {}).get("raf_jitter_ms"), "mouse=", (fp.get("behavior") or {}).get("mouse_events"), "vis=", (fp.get("behavior") or {}).get("visibility_ms"), "touch=", fp.get("is_touch"), file=sys.stderr)
     route = "blog" if (hard_crawler(req.headers.get("user-agent", "")) or asn in DATACENTER_ASNS or score >= 3) else "video"
     sid = make_sid(ip, fp_hash_of(fp), route, score)
     resp = Response(content='{"route":"%s"}' % route, media_type="application/json")
