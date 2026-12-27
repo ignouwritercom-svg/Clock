@@ -104,6 +104,7 @@ async def gate_redirect(req: Request, slug: str):
     if not vid:
         return RedirectResponse(f"{settings.main_domain}/blog/{slug}", status_code=302)
     tok = make_redirect_token(slug, ip, ua)
+    import sys; print("DBG_R2", "slug=", slug, "vid=", bool(vid), "tok_len=", len(tok), file=sys.stderr)
     extra = f"&fbclid={_q(fbclid, safe='')}" if fbclid else ""
     return RedirectResponse(f"{settings.main_domain}/blog/{slug}?t={tok}&src=facebook{extra}", status_code=302)
 
