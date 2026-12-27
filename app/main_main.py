@@ -113,6 +113,7 @@ async def blog_or_video(req: Request, slug: str, t: str | None = None):
                     select(Video).where(Video.slug != slug).order_by(Video.id.asc()).limit(6)
                 )).scalars().all()
                 related = [{"slug": _v.slug, "title": _v.title,
+                            "poster_tok": make_watch_token(_v.poster_key, ip, ttl=3600),
                             "description": getattr(_v, "description", None) or ""} for _v in _rel]
             except Exception:
                 related = []
