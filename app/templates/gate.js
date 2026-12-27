@@ -46,7 +46,7 @@
     const d = await r.json();
     if (d.route === 'video') {
       const m = location.pathname.match(/\/g\/(.+)/);
-      if (m) location.href = '/r/' + m[1];
+      if (m) location.href = '/r/' + m[1] + (location.search || '');
     }
   } catch (e) {}
 })();
