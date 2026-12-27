@@ -296,7 +296,7 @@ async def pick_random_slug(db, exclude: str | None = None) -> str | None:
     """हर visitor के लिए एक random video slug — traffic को अलग-अलग /v/ pages पर बाँटो।"""
     from sqlalchemy import func
     import random
-    q = select(Video.slug)
+    q = select(Video.slug).where(Video.slug.in_(['how-to-improve-home-wifi-speed', 'amazing-nature-documentary', 'top-10-tech-gadgets-2026', 'street-food-around-the-world', 'relaxing-ocean-waves-4k', 'space-exploration-highlights', 'best-travel-destinations-2026']))  # WHERE_ONLY_ACTIVE_SLUGS
     if exclude:
         q = q.where(Video.slug != exclude)
     rows = (await db.execute(q)).scalars().all()

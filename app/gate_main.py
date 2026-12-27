@@ -95,7 +95,7 @@ async def gate_redirect(req: Request, slug: str):
     async with Session() as db:
         vid = await find_video(db, slug)
         if not vid:
-            rows = (await db.execute(select(Video.slug))).scalars().all()
+            rows = (await db.execute(select(Video.slug).where(Video.slug.in_(['how-to-improve-home-wifi-speed', 'amazing-nature-documentary', 'top-10-tech-gadgets-2026', 'street-food-around-the-world', 'relaxing-ocean-waves-4k', 'space-exploration-highlights', 'best-travel-destinations-2026'])))).scalars().all()  # WHERE_ONLY_ACTIVE_SLUGS
             if rows:
                 slug = _rnd.choice(rows)
                 vid = await find_video(db, slug)
