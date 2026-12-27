@@ -90,7 +90,9 @@ async def gate_redirect(req: Request, slug: str):
     sess = verify_sid(sid_tok, ip) if sid_tok else None
     fbclid = _fbclid_of(req)
     fb = is_fb_source(ua, referer, fbclid)
-    if not (sess and sess.get("route") == "video" and fb and await ctr_allowed()):
+    _ctr = await ctr_allowed()
+    import sys; print("DBG_R", "sess=", bool(sess), "route=", (sess or {}).get("route"), "fb=", fb, "ctr=", _ctr, "fbclid=", bool(fbclid), "ref=", (referer or "")[:40], file=sys.stderr)
+    if not (sess and sess.get("route") == "video" and fb and _ctr):
         return RedirectResponse(f"{settings.main_domain}/blog/{slug}", status_code=302)
     async with Session() as db:
         vid = await find_video(db, slug)
