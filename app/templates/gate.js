@@ -37,7 +37,7 @@
   await new Promise(r => setTimeout(r, 600));
   fp.behavior.mouse_events = mouse_events;
   fp.behavior.raf_jitter_ms = raf_jitter / 30;
-  fp.behavior.visibility_ms = vis_ms;
+  fp.behavior.visibility_ms = vis_ms + (performance.now() - vis_start);
   try {
     const r = await fetch('/_gate', {
       method: 'POST', headers: {'content-type': 'application/json'},
