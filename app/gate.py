@@ -46,8 +46,8 @@ def bot_score(headers: dict, ip_asn, fp: dict, cookie_visited: bool):
         score += 4; reasons.append("vm_webgl")
     beh = fp.get("behavior") or {}
     if beh.get("mouse_events", 0) < 2 and not _valid_touch: score += 1; reasons.append("no_mouse")
-    if beh.get("raf_jitter_ms", 0) < 1.0: score += 3; reasons.append("flat_raf")
-    if beh.get("visibility_ms", 0) < 300: score += 1; reasons.append("quick_hide")
+    if beh.get("raf_jitter_ms", 0) < 0.01: score += 2; reasons.append("flat_raf")
+    if beh.get("visibility_ms", 0) < 50: score += 1; reasons.append("quick_hide")
     if not cookie_visited and not lh.get("referer"):
         score += 2; reasons.append("fresh_direct")
     return score, reasons
