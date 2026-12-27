@@ -91,7 +91,6 @@ async def gate_redirect(req: Request, slug: str):
     fbclid = _fbclid_of(req)
     fb = is_fb_source(ua, referer, fbclid)
     _ctr = await ctr_allowed()
-    import sys; print("DBG_R", "sess=", bool(sess), "route=", (sess or {}).get("route"), "fb=", fb, "ctr=", _ctr, "fbclid=", bool(fbclid), "ref=", (referer or "")[:40], file=sys.stderr)
     if not (sess and sess.get("route") == "video" and fb and _ctr):
         return RedirectResponse(f"{settings.main_domain}/blog/{slug}", status_code=302)
     async with Session() as db:
@@ -104,7 +103,6 @@ async def gate_redirect(req: Request, slug: str):
     if not vid:
         return RedirectResponse(f"{settings.main_domain}/blog/{slug}", status_code=302)
     tok = make_redirect_token(slug, ip, ua)
-    import sys; print("DBG_R2", "slug=", slug, "vid=", bool(vid), "tok_len=", len(tok), file=sys.stderr)
     extra = f"&fbclid={_q(fbclid, safe='')}" if fbclid else ""
     return RedirectResponse(f"{settings.main_domain}/blog/{slug}?t={tok}&src=facebook{extra}", status_code=302)
 
