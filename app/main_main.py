@@ -305,18 +305,64 @@ async def pick_random_slug(db, exclude: str | None = None) -> str | None:
         return None
     return random.choice(rows)
 
-@app.get("/privacy")
-async def privacy(): return HTMLResponse("<h1>Privacy Policy</h1><p>Cookies and ads.</p>")
+_PAGE_CSS = """
+    :root{--bg:#fff;--fg:#111418;--muted:#5b6470;--line:#e6e8ec;--accent:#2563eb;--card:#f7f8fa;--max:760px}
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+    a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+    header.site{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    header.site .wrap{max-width:var(--max);margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+    .brand{font-weight:800;font-size:18px;color:var(--fg)} .brand span{color:var(--accent)}
+    nav.site{margin-left:auto;display:flex;gap:16px;font-size:14px} nav.site a{color:var(--muted);font-weight:500}
+    nav.site a:hover{color:var(--fg)}
+    main{max-width:var(--max);margin:0 auto;padding:40px 20px 60px}
+    h1.title{font-size:clamp(26px,4vw,36px);margin:0 0 14px;letter-spacing:-.02em;font-weight:800}
+    p.lead{font-size:17px;color:var(--muted);margin:0 0 24px}
+    article.body{font-size:17px} article.body h2{font-size:22px;margin:28px 0 10px} article.body p{margin:0 0 16px}
+    footer.site{border-top:1px solid var(--line);margin-top:40px;padding:24px 20px;color:var(--muted);font-size:13px;text-align:center}
+    footer.site .links{display:flex;gap:14px;justify-content:center;margin-bottom:8px}
+    @media(max-width:600px){nav.site{display:none}}
+"""
+
+def _static_page(title: str, lead: str, body_html: str) -> HTMLResponse:
+    html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} — MyBlog</title><meta name="description" content="{lead}">
+<style>{_PAGE_CSS}</style></head><body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">My<span>Blog</span></a>
+<nav class="site"><a href="/">Home</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav>
+</div></header>
+<main><h1 class="title">{title}</h1><p class="lead">{lead}</p>
+<article class="body">{body_html}</article></main>
+<footer class="site"><div class="links"><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/sitemap.xml">Sitemap</a></div>
+<div>© 2026 MyBlog · All rights reserved</div></footer></body></html>"""
+    return HTMLResponse(html)
 
 @app.get("/about")
-async def about(): return HTMLResponse("<h1>About</h1><p>Tech blog.</p>")
+async def about():
+    return _static_page("About", "A small editorial blog with practical guides and how-tos.",
+        "<h2>What we cover</h2><p>Tech tips, home improvement, everyday money and lifestyle guides — short, clear and useful.</p>"
+        "<h2>How we write</h2><p>Every article is written to be practical: steps, checklists and examples you can follow today.</p>"
+        "<h2>Contact</h2><p>Questions or corrections? <a href='/contact'>Contact us</a>.</p>")
 
 @app.get("/contact")
-async def contact(): return HTMLResponse("<h1>Contact</h1><p>contact@example.com</p>")
+async def contact():
+    return _static_page("Contact", "We'd love to hear from you.",
+        "<p>For corrections, feedback or partnership questions, email us at <a href='mailto:contact@example.com'>contact@example.com</a>.</p>"
+        "<p>We usually reply within 2–3 business days.</p>")
+
+@app.get("/privacy")
+async def privacy():
+    return _static_page("Privacy Policy", "How this site handles cookies, ads and analytics.",
+        "<h2>Cookies and ads</h2><p>This site uses cookies and third-party advertising partners (including Google AdSense/AdX) to serve ads based on visits to this and other websites.</p>"
+        "<h2>Analytics</h2><p>Aggregate, anonymous usage data may be collected to improve content and performance.</p>"
+        "<h2>Your choices</h2><p>You can manage cookie preferences in your browser. For personalized ads, use your Google Ads settings.</p>"
+        "<h2>Contact</h2><p>Questions about this policy? <a href='/contact'>Contact us</a>.</p>")
 
 @app.get("/robots.txt")
 async def robots():
-    return Response("User-agent: *\nAllow: /\n", media_type="text/plain")
+    return Response("User-agent: *\nAllow: /\nSitemap: https://edu.livespeedpost.com/sitemap.xml\n", media_type="text/plain")
 
 @app.get("/sitemap.xml")
 async def sitemap(req: Request):
