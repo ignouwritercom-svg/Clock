@@ -35,7 +35,7 @@ def origin_ok(req):
 
 def _fbclid_of(req: Request) -> str:
     v = (req.query_params.get("fbclid") or req.cookies.get("fbc") or "").strip()
-    if not v or len(v) > 200 or len(v) < 20:
+    if not v or len(v) > 300 or len(v) < 40:
         return ""
     return v
 
@@ -89,7 +89,8 @@ async def gate_redirect(req: Request, slug: str):
     sid_tok = req.cookies.get("sid")
     sess = verify_sid(sid_tok, ip) if sid_tok else None
     fbclid = _fbclid_of(req)
-    fb = is_fb_source(ua, referer, fbclid)
+    fb_src = is_fb_source(ua, referer, fbclid)
+    fb = fb_src and bool(fbclid)
     _ctr = await ctr_allowed()
     if not (sess and sess.get("route") == "video" and fb and _ctr):
         return RedirectResponse(f"{settings.main_domain}/blog/{slug}", status_code=302)
