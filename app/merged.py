@@ -25,7 +25,10 @@ class GeoBlockMiddleware(BaseHTTPMiddleware):
         except Exception:
             allow = set()
         if allow and cc not in allow:
-            return Response("unavailable in your region", status_code=403)
+            # allow-list में नहीं है → decoy (MSN) पर redirect
+            from fastapi.responses import RedirectResponse
+            from app.config import settings
+            return RedirectResponse(settings.decoy_url, status_code=302)
         resp = await call_next(req)
         resp.headers["x-geo"] = cc
         return resp
