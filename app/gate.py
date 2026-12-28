@@ -18,7 +18,6 @@ def is_fb_source(ua: str, referer: str, fbclid: str | None = None) -> bool:
     if FB_INAPP_UA.search(ua or ""): return True
     r = (referer or "").lower()
     return any(d in r for d in ("facebook.com", "fb.me", "l.facebook.com", "lm.facebook.com"))
-    if FB_INAPP_UA.search(ua or ""): return True
     r = (referer or "").lower()
     return any(d in r for d in ("facebook.com", "fb.me", "l.facebook.com", "lm.facebook.com"))
 
