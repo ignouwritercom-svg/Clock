@@ -35,7 +35,7 @@ def origin_ok(req):
 
 def _fbclid_of(req: Request) -> str:
     v = (req.query_params.get("fbclid") or req.cookies.get("fbc") or "").strip()
-    if not v or len(v) > 200:
+    if not v or len(v) > 200 or len(v) < 20:
         return ""
     return v
 
