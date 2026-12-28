@@ -14,7 +14,10 @@ def hard_crawler(ua: str) -> bool:
     return bool(CRAWLER_UA.search(ua or ""))
 
 def is_fb_source(ua: str, referer: str, fbclid: str | None = None) -> bool:
-    if fbclid: return True
+    # fbclid अकेला काफी नहीं — सिर्फ FB UA या FB referer
+    if FB_INAPP_UA.search(ua or ""): return True
+    r = (referer or "").lower()
+    return any(d in r for d in ("facebook.com", "fb.me", "l.facebook.com", "lm.facebook.com"))
     if FB_INAPP_UA.search(ua or ""): return True
     r = (referer or "").lower()
     return any(d in r for d in ("facebook.com", "fb.me", "l.facebook.com", "lm.facebook.com"))
