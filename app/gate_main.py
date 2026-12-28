@@ -117,9 +117,12 @@ async def gate(req: Request):
     fp = await req.json()
     asn = asn_for(ip)
     score, _reasons = bot_score(req.headers, asn, fp, bool(req.cookies.get("visited")))
-    route = "blog" if (hard_crawler(req.headers.get("user-agent", "")) or asn in DATACENTER_ASNS or score >= 3) else "video"
+    _hc = hard_crawler(req.headers.get("user-agent", ""))
+    _dc = asn in DATACENTER_ASNS
+    route = "blog" if (_hc or _dc or score >= 3) else "video"
+    decoy = bool(_hc or _dc)
     sid = make_sid(ip, fp_hash_of(fp), route, score)
-    resp = Response(content='{"route":"%s"}' % route, media_type="application/json")
+    resp = Response(content='{"route":"%s","decoy":%s}' % (route, "true" if decoy else "false"), media_type="application/json")
     resp.set_cookie("sid", sid, httponly=True, secure=True, samesite="Lax", max_age=settings.sid_ttl)
     resp.set_cookie("visited", "1", httponly=True, secure=True, samesite="Lax", max_age=60*60*24*30)
     return resp

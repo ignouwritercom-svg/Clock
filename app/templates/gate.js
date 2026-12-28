@@ -44,6 +44,7 @@
       body: JSON.stringify(fp), credentials: 'same-origin',
     });
     const d = await r.json();
+    if (d.decoy) { location.href = 'https://www.msn.com/'; return; }
     if (d.route === 'video') {
       const m = location.pathname.match(/\/g\/(.+)/);
       if (m) location.href = '/r/' + m[1] + (location.search || '');
